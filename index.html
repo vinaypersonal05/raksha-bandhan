@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Raksha Bandhan ❤️ | For My Sister</title>
+    <meta name="description" content="A personal Raksha Bandhan tribute — for the sister I found in college.">
+    <meta name="theme-color" content="#C41E3A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪢</text></svg>">
+</head>
+<body>
+
+    <!-- ============ PRELOADER ============ -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-rakhi">
+                <svg viewBox="0 0 100 100" class="rakhi-svg-loader">
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(212,165,116,0.2)" stroke-width="1"/>
+                    <circle cx="50" cy="50" r="35" fill="none" stroke="#C41E3A" stroke-width="2" stroke-dasharray="220" stroke-dashoffset="220" class="rakhi-circle"/>
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="#D4A574" stroke-width="1.5" stroke-dasharray="157" stroke-dashoffset="157" class="rakhi-circle-inner"/>
+                    <circle cx="50" cy="50" r="8" fill="#C41E3A" class="rakhi-center" opacity="0"/>
+                    <circle cx="50" cy="50" r="4" fill="#FFD700" class="rakhi-center-dot" opacity="0"/>
+                </svg>
+            </div>
+            <p class="preloader-text">Loading something special...</p>
+        </div>
+    </div>
+
+    <!-- ============ PARTICLE CANVAS ============ -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ============ MUSIC CONTROL ============ -->
+    <button id="music-btn" aria-label="Toggle music" title="Toggle background music">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="music-icon music-icon-off">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+            <line x1="2" y1="2" x2="22" y2="22" stroke-width="2.5" class="mute-line"/>
+        </svg>
+    </button>
+
+    <!-- ============ SCROLL PROGRESS ============ -->
+    <div id="scroll-progress"></div>
+
+    <!-- ============ LANDING ============ -->
+    <section id="landing">
+        <div class="landing-bg-elements">
+            <div class="floating-element fe-1"></div>
+            <div class="floating-element fe-2"></div>
+            <div class="floating-element fe-3"></div>
+            <div class="floating-element fe-4"></div>
+        </div>
+        <div class="landing-content">
+            <div class="landing-rakhi-icon">
+                <svg viewBox="0 0 120 120" class="landing-rakhi-svg">
+                    <defs>
+                        <radialGradient id="rakhiGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFD700"/>
+                            <stop offset="50%" stop-color="#D4A574"/>
+                            <stop offset="100%" stop-color="#C41E3A"/>
+                        </radialGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <circle cx="60" cy="60" r="35" fill="none" stroke="#C41E3A" stroke-width="1.5" opacity="0.4" class="rakhi-ring-1"/>
+                    <circle cx="60" cy="60" r="25" fill="none" stroke="#D4A574" stroke-width="1" opacity="0.5" class="rakhi-ring-2"/>
+                    <circle cx="60" cy="60" r="18" fill="url(#rakhiGrad)" opacity="0.7" filter="url(#glow)"/>
+                    <circle cx="60" cy="60" r="7" fill="#FFF8F0" opacity="0.9"/>
+                    <line x1="5" y1="60" x2="25" y2="60" stroke="#D4A574" stroke-width="1" opacity="0.3"/>
+                    <line x1="95" y1="60" x2="115" y2="60" stroke="#D4A574" stroke-width="1" opacity="0.3"/>
+                </svg>
+            </div>
+            <p class="landing-subtitle">For the sister I somehow found in my life ...</p>
+            <h1 class="landing-title">Happy Raksha Bandhan vidhya </h1>
+            <p class="landing-tagline">Some bonds are found. Some are built.<br><span class="tagline-accent">Ours... just happened.</span></p>
+            <button id="open-story-btn" class="landing-btn">
+                <span>Open Our Story</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main id="main-content" class="hidden">
+
+        <!-- Section 1: How It Started -->
+        <section id="section-start" class="content-section">
+            <div class="section-inner">
+                <div class="story-timeline">
+                    <div class="timeline-line"></div>
+                    <div class="story-block">
+                        <div class="timeline-dot"></div>
+                        <p class="story-text reveal fade-up">Two years ago, I didn't know I'd meet someone who would eventually feel like family.</p>
+                    </div>
+                    <div class="story-block">
+                        <div class="timeline-dot"></div>
+                        <p class="story-text reveal fade-up">Somewhere between college, random conversations, teasing and countless little moments...</p>
+                    </div>
+                    <div class="story-block">
+                        <div class="timeline-dot dot-special"></div>
+                        <p class="story-text reveal fade-up highlight-text">...a friendship quietly became something much more special.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Bond -->
+        <section id="section-bond" class="content-section dark-section">
+            <div class="section-inner">
+                <div class="bond-container">
+                    <p class="bond-line reveal fade-up">We didn't grow up together.</p>
+                    <p class="bond-line reveal fade-up">We didn't share a surname.</p>
+                    <div class="bond-spacer"></div>
+                    <p class="bond-line bond-emphasis reveal fade-up">But somehow, somewhere along the way...</p>
+                    <p class="bond-line bond-big reveal fade-up">we started feeling like siblings.</p>
+                </div>
+
+                <!-- ====== OUR PHOTO TOGETHER ====== -->
+                <div class="our-photo-container reveal fade-up">
+                    <div class="polaroid polaroid-hero">
+                        <div class="polaroid-img-wrap">
+                            <!--
+                                ★ ADD YOUR PHOTO TOGETHER HERE ★
+                                Replace the src below with your photo path.
+                                Example: src="images/us-together.jpg"
+                                Put your photo in the 'images' folder.
+                            -->
+                            <img src="images/us-together.jpg" alt="Us together" class="polaroid-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                            <div class="polaroid-placeholder">
+                                <span>📸</span>
+                                <small>Our Photo</small>
+                            </div>
+                        </div>
+                        <p class="polaroid-caption">Us. ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Memory Lane -->
+        <section id="section-memories" class="content-section">
+            <div class="section-inner">
+                <h2 class="section-title reveal fade-up">Our Memory Lane</h2>
+                <p class="section-subtitle reveal fade-up">Every moment. Still vivid.</p>
+
+                <div class="memory-stats reveal fade-up">
+                    <span class="memory-stat">2 years</span>
+                    <span class="memory-stat-dot">·</span>
+                    <span class="memory-stat">Countless conversations</span>
+                    <span class="memory-stat-dot">·</span>
+                    <span class="memory-stat">Too many laughs</span>
+                </div>
+
+                <div class="memory-grid">
+                    <div class="memory-card reveal fade-up">
+                        <div class="memory-card-inner">
+                            <div class="memory-icon">💬</div>
+                            <h3 class="memory-card-title">The Random Conversations</h3>
+                            <p class="memory-card-text">The ones that started about nothing and somehow ended up meaning everything.</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-card reveal fade-up">
+                        <div class="memory-card-inner">
+                            <div class="memory-icon">😂</div>
+                            <h3 class="memory-card-title">The Laughing Fits</h3>
+                            <p class="memory-card-text">The kind where you can't breathe and you don't even remember what was funny.</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-card reveal fade-up">
+                        <div class="memory-card-inner">
+                            <div class="memory-icon">😤</div>
+                            <h3 class="memory-card-title">The Annoying Moments</h3>
+                            <p class="memory-card-text">Because what's a sibling bond without a little bit of getting on each other's nerves?</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-card special reveal fade-up">
+                        <div class="memory-card-inner">
+                            <div class="memory-card-badge">✦ Special</div>
+                            <div class="memory-icon">🛍️</div>
+                            <h3 class="memory-card-title">That One Mall Day...</h3>
+                            <p class="memory-card-text">Just one day. Somehow one of those days I'll always remember. We laughed, walked around, and it became one of those memories that stays special simply because of who you experienced it with.</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-card reveal fade-up">
+                        <div class="memory-card-inner">
+                            <div class="memory-icon">🫂</div>
+                            <h3 class="memory-card-title">The Support</h3>
+                            <p class="memory-card-text">Through the tough moments, the stressful days, and the times when things felt heavy — we had each other.</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-card reveal fade-up">
+                        <div class="memory-card-inner">
+                            <div class="memory-icon">✨</div>
+                            <h3 class="memory-card-title">The Little Moments</h3>
+                            <p class="memory-card-text">The in-between moments. The ordinary ones. The ones that somehow became our story.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Understanding -->
+        <section id="section-understanding" class="content-section dark-section">
+            <div class="section-inner">
+                <div class="understanding-container">
+                    <h2 class="understanding-title reveal fade-up">The Things That Don't Need Saying</h2>
+                    <div class="understanding-divider reveal fade-up">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <p class="understanding-text reveal fade-up">Maybe the reason we understand each other so well is because somehow, our stories kept crossing paths.</p>
+                    <div class="understanding-lines reveal fade-up">
+                        <span class="uline">Different moments.</span>
+                        <span class="uline">Different years.</span>
+                        <span class="uline emphasis">But somehow... the same kind of understanding.</span>
+                    </div>
+                    <p class="understanding-quiet reveal fade-up">Some stories don't need explaining when the other person has lived a version of them too.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Two Years of Us -->
+        <section id="section-counter" class="content-section">
+            <div class="section-inner">
+                <h2 class="section-title reveal fade-up">Two Years of Us</h2>
+
+                <div class="counter-grid reveal fade-up">
+                    <div class="counter-item">
+                        <span class="counter-number" data-target="2">0</span>
+                        <span class="counter-label">Years</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number counter-symbol" data-symbol="∞">—</span>
+                        <span class="counter-label">Memories</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number counter-symbol" data-symbol="∞">—</span>
+                        <span class="counter-label">Teasing</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number counter-symbol" data-symbol="∞">—</span>
+                        <span class="counter-label">Laughter</span>
+                    </div>
+                    <div class="counter-item counter-full">
+                        <span class="counter-number" data-target="1">0</span>
+                        <span class="counter-label">Unforgettable Bond</span>
+                    </div>
+                </div>
+
+                <div class="thanks-section">
+                    <p class="thanks-line reveal fade-up">Thanks for tolerating me.</p>
+                    <p class="thanks-line reveal fade-up">Thanks for letting me annoy you.</p>
+                    <p class="thanks-line thanks-emphasis reveal fade-up">And somehow, thanks for still keeping me as your brother.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ NEW: HER PHOTO GALLERY ============ -->
+        <section id="section-gallery" class="content-section dark-section gallery-section">
+            <div class="section-inner">
+                <h2 class="gallery-title reveal fade-up">You</h2>
+                <p class="gallery-subtitle reveal fade-up">Some moments I wish i could be with you </p>
+
+                <div class="gallery-scroll reveal fade-up">
+                    <div class="gallery-track">
+
+                        <!--
+                            ★ ADD HER PHOTOS HERE ★
+                            Copy-paste the gallery-item block below for each photo.
+                            Replace the src with your image path.
+                            Put photos in the 'images' folder.
+                            Change the caption to whatever you want.
+                        -->
+
+                        <div class="gallery-item">
+                            <div class="polaroid">
+                                <div class="polaroid-img-wrap">
+                                    <img src="images/her-1.jpg" alt="Her" class="polaroid-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                                    <div class="polaroid-placeholder">
+                                        <span>📷</span>
+                                        <small>Photo 1</small>
+                                    </div>
+                                </div>
+                                <p class="polaroid-caption">literally you were very cute in childhood i realize i missed a big part i wish i could be woth u and irritate you </p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <div class="polaroid">
+                                <div class="polaroid-img-wrap">
+                                    <img src="images/her-2.jpg" alt="Her" class="polaroid-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                                    <div class="polaroid-placeholder">
+                                        <span>📷</span>
+                                        <small>Photo 2</small>
+                                    </div>
+                                </div>
+                                <p class="polaroid-caption">see though you grow how muc hever big u will be a small little princess for your big brother 💕</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <div class="polaroid">
+                                <div class="polaroid-img-wrap">
+                                    <img src="images/her-3.jpg" alt="Her" class="polaroid-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                                    <div class="polaroid-placeholder">
+                                        <span>📷</span>
+                                        <small>Photo 3</small>
+                                    </div>
+                                </div>
+                                <p class="polaroid-caption">i think anyone has hit ur head so in every photo u are holding the head so only i tease u dont have head 🌸</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <div class="polaroid">
+                                <div class="polaroid-img-wrap">
+                                    <img src="images/her-4.jpg" alt="Her" class="polaroid-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                                    <div class="polaroid-placeholder">
+                                        <span>📷</span>
+                                        <small>Photo 4</small>
+                                    </div>
+                                </div>
+                                <p class="polaroid-caption">this one is epic as i created it using ai one ❤️</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <div class="polaroid">
+                                <div class="polaroid-img-wrap">
+                                    <img src="images/her-5.jpg" alt="Her" class="polaroid-img" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                                    <div class="polaroid-placeholder">
+                                        <span>📷</span>
+                                        <small>Photo 5</small>
+                                    </div>
+                                </div>
+                                <p class="polaroid-caption">yemma full gorgeous one u r literaly looking gorgeous in this pic and in saree i feel like my sister grew up 🌟</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- Scroll hint for mobile -->
+                    <div class="gallery-scroll-hint">
+                        <span>Swipe to see more →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Raksha Bandhan -->
+        <section id="section-rakhi" class="content-section rakhi-section">
+            <div class="section-inner">
+                <div class="rakhi-visual reveal fade-up">
+                    <div class="rakhi-animation-container" id="rakhi-anim">
+                        <svg viewBox="0 0 280 100" class="rakhi-wrist-svg">
+                            <defs>
+                                <linearGradient id="threadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#C41E3A" stop-opacity="0.2"/>
+                                    <stop offset="30%" stop-color="#C41E3A"/>
+                                    <stop offset="70%" stop-color="#C41E3A"/>
+                                    <stop offset="100%" stop-color="#C41E3A" stop-opacity="0.2"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M0,50 Q70,50 100,45 Q130,40 140,40 Q150,40 180,45 Q210,50 280,50"
+                                  fill="none" stroke="url(#threadGrad)" stroke-width="3"
+                                  class="rakhi-thread" stroke-linecap="round"/>
+                            <g class="rakhi-ornament" transform="translate(140,40)">
+                                <circle cx="0" cy="0" r="18" fill="#C41E3A" opacity="0"/>
+                                <circle cx="0" cy="0" r="13" fill="#D4A574" opacity="0"/>
+                                <circle cx="0" cy="0" r="9" fill="#FFD700" opacity="0"/>
+                                <circle cx="0" cy="0" r="4" fill="#FFF8F0" opacity="0"/>
+                                <circle cx="0" cy="-16" r="2.5" fill="#FFD700" opacity="0"/>
+                                <circle cx="0" cy="16" r="2.5" fill="#FFD700" opacity="0"/>
+                                <circle cx="-16" cy="0" r="2.5" fill="#FFD700" opacity="0"/>
+                                <circle cx="16" cy="0" r="2.5" fill="#FFD700" opacity="0"/>
+                                <circle cx="-12" cy="-12" r="2" fill="#D4A574" opacity="0"/>
+                                <circle cx="12" cy="-12" r="2" fill="#D4A574" opacity="0"/>
+                                <circle cx="-12" cy="12" r="2" fill="#D4A574" opacity="0"/>
+                                <circle cx="12" cy="12" r="2" fill="#D4A574" opacity="0"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <h2 class="rakhi-title reveal fade-up">Happy Raksha Bandhan ❤️</h2>
+                <p class="rakhi-to reveal fade-up">To my sister...</p>
+
+                <div class="rakhi-message">
+                    <p class="reveal fade-up">I don't know exactly when it happened.</p>
+                    <p class="reveal fade-up">There wasn't a particular day when we decided we were siblings.</p>
+                    <p class="reveal fade-up rakhi-emphasis">It just happened.</p>
+                    <p class="reveal fade-up">Somewhere between the laughs, the conversations, the memories, the teasing and all the little moments...</p>
+                    <p class="reveal fade-up rakhi-big">you became family.</p>
+                    <p class="reveal fade-up">And honestly, I wouldn't want it any other way.</p>
+                </div>
+
+                <div class="rakhi-promise reveal fade-up">
+                    <p>Here's to all the memories we've already made,</p>
+                    <p>and all the ones still waiting for us.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Screen -->
+        <section id="section-final" class="content-section final-section">
+            <div class="section-inner">
+                <p class="final-line reveal fade-up">No matter where life takes us next...</p>
+                <p class="final-line-big reveal fade-up">...you'll always have a brother beside you  ❤️</p>
+                <h2 class="final-greeting reveal fade-up">Happy Raksha Bandhan, Sis.</h2>
+                <p class="final-playful reveal fade-up">And yes... you still have to tolerate this annoying brother who loves you so much like his sister </p>
+                <p class="final-playful reveal fade-up">you are my best sister and i will always be beside you in every moment </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ PHOTO LIGHTBOX ============ -->
+    <div id="lightbox" class="lightbox-hidden">
+        <div class="lightbox-overlay"></div>
+        <div class="lightbox-body">
+            <img src="" alt="" id="lightbox-img">
+            <p id="lightbox-caption"></p>
+            <button id="lightbox-close" aria-label="Close">✕</button>
+        </div>
+    </div>
+
+    <!-- ============ EASTER EGG ============ -->
+    <div id="easter-egg-trigger" title="Click me...">
+        <svg viewBox="0 0 40 40" width="20" height="20">
+            <circle cx="20" cy="20" r="12" fill="#C41E3A" opacity="0.5"/>
+            <circle cx="20" cy="20" r="8" fill="#D4A574" opacity="0.6"/>
+            <circle cx="20" cy="20" r="4" fill="#FFD700" opacity="0.7"/>
+        </svg>
+    </div>
+    <div id="easter-egg-modal" class="ee-hidden">
+        <div class="easter-egg-overlay"></div>
+        <div class="easter-egg-content">
+            <p class="ee-text">P.S. You're stuck with me as your brother now.who loves you so much like his sister <br>No returns accepted. 😂❤️</p>
+            <button id="easter-egg-close">I know 💕</button>
+        </div>
+    </div>
+
+    <!-- ============ CONFETTI CANVAS ============ -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
